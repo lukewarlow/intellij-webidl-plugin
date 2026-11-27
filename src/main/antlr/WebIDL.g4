@@ -592,7 +592,8 @@ bufferRelatedType
     ;
 
 extendedAttributeList
-    : '[' extendedAttribute (',' extendedAttribute)* ']'
+//    : '[' extendedAttribute (',' extendedAttribute)* ']' This is spec accurate but WebKit uses trailing commas.
+    : '[' extendedAttribute (',' extendedAttribute)* ','? ']'
     ;
 
 extendedAttribute
@@ -607,6 +608,7 @@ extendedAttribute
     | extendedAttributeIntegerList
     | extendedAttributeWildcard
     | extendedAttributeStringList
+    | extendedAttributeAny
     ;
 
 
@@ -653,6 +655,11 @@ extendedAttributeNamedArgList
 // Non-standard but used by Chromium
 extendedAttributeStringList
     : Identifier '=' '(' stringList ')'
+    ;
+
+// Non-standard but used by WebKit
+extendedAttributeAny
+    : Identifier '=' Any
     ;
 
 identifierList
