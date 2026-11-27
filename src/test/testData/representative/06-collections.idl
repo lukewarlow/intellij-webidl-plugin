@@ -1,0 +1,40 @@
+// Separate interfaces keep collection declarations representative.
+[Exposed=(Window, Worker)]
+interface SampleHeaders {
+    constructor(optional SampleHeadersInit init = {});
+    undefined append(ByteString name, ByteString value);
+    undefined delete(ByteString name);
+    ByteString? get(ByteString name);
+    boolean has(ByteString name);
+    iterable<ByteString, ByteString>;
+};
+
+[Exposed=(Window, Worker)]
+interface SampleSearchParams {
+    constructor(optional (sequence<sequence<USVString>> or record<USVString, USVString> or USVString) init = "");
+    undefined append(USVString name, USVString value);
+    sequence<USVString> getAll(USVString name);
+    iterable<USVString, USVString>;
+    stringifier;
+};
+
+[Exposed=Window]
+interface SampleTokenList {
+    readonly attribute unsigned long length;
+    getter DOMString? item(unsigned long index);
+    [CEReactions] undefined add(DOMString... tokens);
+    [CEReactions] undefined remove(DOMString... tokens);
+    stringifier attribute DOMString value;
+    iterable<DOMString>;
+};
+
+[Exposed=Window] interface SampleFeatureSet { readonly setlike<DOMString>; };
+[Exposed=Window] interface SampleMutableFeatureSet { setlike<DOMString>; };
+[Exposed=Window] interface SampleMetrics { readonly maplike<DOMString, double>; };
+[Exposed=Window] interface SampleMutableMetrics { maplike<DOMString, double>; };
+
+[Exposed=(Window, Worker)]
+interface SampleDirectory {
+    async_iterable<USVString, SampleBlob>(optional SampleIterationOptions options = {});
+};
+dictionary SampleIterationOptions { boolean recursive = false; };

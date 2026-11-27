@@ -1,59 +1,45 @@
-# Web IDL Intellij Plugin
+# WebIDL for IntelliJ
 
-![Build](https://github.com/lukewarlow/intellij-webidl-plugin/workflows/Build/badge.svg)
-[![Version](https://img.shields.io/jetbrains/plugin/v/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
-[![Downloads](https://img.shields.io/jetbrains/plugin/d/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
-
-## Template ToDo list
-- [x] Create a new [IntelliJ Platform Plugin Template][template] project.
-- [ ] Get familiar with the [template documentation][template].
-- [ ] Adjust the [pluginGroup](./gradle.properties) and [pluginName](./gradle.properties), as well as the [id](./src/main/resources/META-INF/plugin.xml) and [sources package](./src/main/kotlin).
-- [ ] Adjust the plugin description in `README` (see [Tips][docs:plugin-description])
-- [ ] Review the [Legal Agreements](https://plugins.jetbrains.com/docs/marketplace/legal-agreements.html?from=IJPluginTemplate).
-- [ ] [Publish a plugin manually](https://plugins.jetbrains.com/docs/intellij/publishing-plugin.html?from=IJPluginTemplate) for the first time.
-- [ ] Set the `MARKETPLACE_ID` in the above README badges. You can obtain it once the plugin is published to JetBrains Marketplace.
-- [ ] Set the [Plugin Signing](https://plugins.jetbrains.com/docs/intellij/plugin-signing.html?from=IJPluginTemplate) related [secrets](https://github.com/JetBrains/intellij-platform-plugin-template#environment-variables).
-- [ ] Set the [Deployment Token](https://plugins.jetbrains.com/docs/marketplace/plugin-upload.html?from=IJPluginTemplate).
-- [ ] Click the <kbd>Watch</kbd> button on the top of the [IntelliJ Platform Plugin Template][template] to be notified about releases containing new features and fixes.
+[![Build](https://github.com/lukewarlow/intellij-webidl-plugin/actions/workflows/build.yml/badge.svg)](https://github.com/lukewarlow/intellij-webidl-plugin/actions/workflows/build.yml)
 
 <!-- Plugin description -->
-Adds support for WebIDL in IntelliJ-based IDEs, enabling editing and exploration of `.webidl` and `.idl` files used to define
-web platform APIs.
+WebIDL support for IntelliJ-based IDEs. Edit `.webidl` and `.idl` files with completion, navigation, and refactoring tools that understand web platform API definitions.
 
-Features:
+- Syntax highlighting, code formatting, folding, and automatic bracket pairing
+- Completion for types, keywords, extended attributes, and global names
+- Go to Definition, Find Usages, and rename for named types
+- Navigation between inheritance, partial definitions, mixins, and global exposure declarations
+- Structure View and symbol search for definitions and members
+- Quick documentation and links to the WebIDL and HTML specifications
+- Inspections for unresolved references, inheritance cycles, duplicate declarations, and invalid extended-attribute forms
 
-- Support for both `.webidl` and `.idl` file types
-- Syntax highlighting with configurable colour settings
-- Block folding
-- Basic "Find Usages" support
-- Brace and quote matching
-- Keyword completion
-- Gutter icons for navigating inheritance hierarchy
-
+Supports common browser extensions alongside standard WebIDL. Validation catches many editing mistakes, but does not cover every WebIDL rule. Missing generated or external definitions may appear as unresolved references.
 <!-- Plugin description end -->
 
-## Installation
+## Build and try it
 
-- Using the IDE built-in plugin system:
-  
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>Marketplace</kbd> > <kbd>Search for "intellij-webidl-plugin"</kbd> >
-  <kbd>Install</kbd>
-  
-- Using JetBrains Marketplace:
+Requires JDK 25 and an IntelliJ-based IDE on platform 2026.3 (build 263) or later.
 
-  Go to [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID) and install it by clicking the <kbd>Install to ...</kbd> button in case your IDE is running.
+```sh
+./gradlew runIde        # Try the plugin in an isolated IDE
+./gradlew test          # Run the tests
+./gradlew buildPlugin   # Build an installable ZIP
+./gradlew verifyPlugin  # Check IDE compatibility
+```
 
-  You can also download the [latest release](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID/versions) from JetBrains Marketplace and install it manually using
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
+Install the ZIP from `build/distributions/` using **Settings → Plugins → ⚙ → Install Plugin from Disk**.
 
-- Manually:
+To build against an IDE you already have installed, add `-PlocalIdePath=/path/to/IDE` (use the `.app` directory on macOS).
 
-  Download the [latest release](https://github.com/lukewarlow/intellij-webidl-plugin/releases/latest) and install it manually using
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
+## Development
 
+The plugin uses a native IntelliJ lexer and PSI parser, with file-based indexes for project navigation and completion. The [representative IDL fixtures](src/test/testData/representative/README.md) are useful for tests and for trying editor features manually.
 
----
-Plugin based on the [IntelliJ Platform Plugin Template][template].
+To run the optional browser corpus tests against local checkouts:
 
-[template]: https://github.com/JetBrains/intellij-platform-plugin-template
-[docs:plugin-description]: https://plugins.jetbrains.com/docs/intellij/plugin-user-experience.html#plugin-description-and-presentation
+```sh
+./gradlew test --tests '*WebIDLBrowserCorpusTest' \
+  -PwebidlCorpusRoots=blink=/path/to/chromium/src/third_party/blink/renderer,firefox=/path/to/firefox/dom/webidl
+```
+
+These tests leave the checkouts untouched and write reports to `build/reports/browserCorpus/`. Reports need review: browser sources can include syntax tests, generated dependencies, and intentionally incomplete definitions.

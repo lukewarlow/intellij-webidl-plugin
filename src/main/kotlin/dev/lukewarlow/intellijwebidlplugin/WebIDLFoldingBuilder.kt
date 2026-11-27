@@ -20,14 +20,10 @@ class WebIDLFoldingBuilder : FoldingBuilderEx() {
             override fun visitElement(element: PsiElement) {
                 super.visitElement(element)
 
-                if (element is ASTWrapperPsiElement && element.node.elementType is WebIDLBlockBodyElementType) {
+                if (element is ASTWrapperPsiElement && element.node.elementType == WebIDLStructure.BODY) {
                     val range = element.textRange
                     if (range.length > 2) {
-                        try {
-                            descriptors.add(FoldingDescriptor(element.node, element.textRange))
-                        } catch (e: IllegalArgumentException) {
-                        }
-
+                        descriptors.add(FoldingDescriptor(element.node, range))
                     }
                 }
             }

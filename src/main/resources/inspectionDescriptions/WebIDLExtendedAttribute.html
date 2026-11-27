@@ -1,0 +1,9 @@
+<html><body>
+Reports invalid argument forms for known WebIDL and HTML extended attributes.
+For example, <code>[Exposed]</code> requires an identifier, identifier list or wildcard.
+<p>Browser compatibility forms are accepted in all projects for now: WebKit's
+<code>[CEReactions=Needed]</code>, Blink's conditional exposure argument lists,
+and identifier-valued <code>[Reflect=class]</code>.</p>
+<p>Unknown extended attributes remain permissive. This inspection does not check
+placement, resolve global names, or enforce cross-attribute semantic constraints.</p>
+</body></html>

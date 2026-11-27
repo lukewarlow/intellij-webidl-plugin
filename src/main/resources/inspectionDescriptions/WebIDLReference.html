@@ -1,0 +1,10 @@
+<html><body>
+Reports unresolved types and exposure global names, invalid inheritance and includes targets,
+and partial definitions without a matching primary definition.
+<p>Also reports unresolved <code>PutForwards</code> attribute names when the target interface is known.
+Unresolved names use the IDE's unknown-symbol styling; invalid declaration kinds use ordinary error highlighting.</p>
+<p>All diagnostics are errors by default, including references to generated definitions
+that are absent from the project. Namespace and mixin names cannot be used as types.</p>
+<p>The inspection waits for indexing to finish. Wildcard exposure and browser feature
+flags in conditional exposure expressions do not require a named target.</p>
+</body></html>

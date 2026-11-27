@@ -2,17 +2,26 @@ package dev.lukewarlow.intellijwebidlplugin
 
 import com.intellij.lexer.Lexer
 import com.intellij.openapi.editor.DefaultLanguageHighlighterColors
+import com.intellij.openapi.editor.HighlighterColors
 import com.intellij.openapi.editor.colors.TextAttributesKey
 import com.intellij.openapi.fileTypes.SyntaxHighlighterBase
 import com.intellij.openapi.fileTypes.SyntaxHighlighterFactory
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.psi.tree.IElementType
-import webidl.generated.WebIDLLexer
 
 object WebIDLSyntaxHighlightingColors {
     val KEYWORD = TextAttributesKey.createTextAttributesKey("WEBIDL_KEYWORD", DefaultLanguageHighlighterColors.KEYWORD)
-    val TYPE = TextAttributesKey.createTextAttributesKey("WEBIDL_TYPE", DefaultLanguageHighlighterColors.KEYWORD)
+    val TYPE = TextAttributesKey.createTextAttributesKey("WEBIDL_TYPE", DefaultLanguageHighlighterColors.CLASS_NAME)
+    val PRIMITIVE_TYPE = TextAttributesKey.createTextAttributesKey("WEBIDL_PRIMITIVE_TYPE", DefaultLanguageHighlighterColors.KEYWORD)
+    val EXTENDED_ATTRIBUTE = TextAttributesKey.createTextAttributesKey("WEBIDL_EXTENDED_ATTRIBUTE", DefaultLanguageHighlighterColors.METADATA)
+    val FIELD = TextAttributesKey.createTextAttributesKey("WEBIDL_FIELD", DefaultLanguageHighlighterColors.INSTANCE_FIELD)
+    val OPERATION = TextAttributesKey.createTextAttributesKey("WEBIDL_OPERATION", DefaultLanguageHighlighterColors.FUNCTION_DECLARATION)
+    val PARAMETER = TextAttributesKey.createTextAttributesKey("WEBIDL_PARAMETER", DefaultLanguageHighlighterColors.PARAMETER)
+    val GLOBAL = TextAttributesKey.createTextAttributesKey("WEBIDL_GLOBAL", DefaultLanguageHighlighterColors.CLASS_NAME)
+    val LITERAL = TextAttributesKey.createTextAttributesKey("WEBIDL_LITERAL", DefaultLanguageHighlighterColors.KEYWORD)
+    val GENERIC_BRACKETS = TextAttributesKey.createTextAttributesKey("WEBIDL_GENERIC_BRACKETS", DefaultLanguageHighlighterColors.BRACKETS)
+    val BAD_CHARACTER = TextAttributesKey.createTextAttributesKey("WEBIDL_BAD_CHARACTER", HighlighterColors.BAD_CHARACTER)
     val IDENTIFIER = TextAttributesKey.createTextAttributesKey("WEBIDL_IDENTIFIER", DefaultLanguageHighlighterColors.IDENTIFIER)
     val STRING = TextAttributesKey.createTextAttributesKey("WEBIDL_STRING", DefaultLanguageHighlighterColors.STRING)
     val NUMBER = TextAttributesKey.createTextAttributesKey("WEBIDL_NUMBER", DefaultLanguageHighlighterColors.NUMBER)
@@ -24,115 +33,133 @@ object WebIDLSyntaxHighlightingColors {
     val SEMICOLON = TextAttributesKey.createTextAttributesKey("WEBIDL_SEMICOLON", DefaultLanguageHighlighterColors.SEMICOLON)
     val OPERATORS = TextAttributesKey.createTextAttributesKey("WEBIDL_OPERATORS", DefaultLanguageHighlighterColors.OPERATION_SIGN)
     val COMMA = TextAttributesKey.createTextAttributesKey("WEBIDL_COMMA", DefaultLanguageHighlighterColors.COMMA)
-    val COLON = TextAttributesKey.createTextAttributesKey("WEBIDL_COLON")
+    val COLON = TextAttributesKey.createTextAttributesKey("WEBIDL_COLON", DefaultLanguageHighlighterColors.OPERATION_SIGN)
     val CONSTANT = TextAttributesKey.createTextAttributesKey("WEBIDL_CONSTANT", DefaultLanguageHighlighterColors.CONSTANT)
 }
 
 class WebIDLSyntaxHighlighter : SyntaxHighlighterBase() {
     val keywordTokenTypes: Set<IElementType> = setOf(
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Interface],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Partial],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Mixin],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Callback],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Dictionary],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Typedef],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Namespace],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Enum],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Includes],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Or],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Interface],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Partial],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Mixin],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Callback],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Dictionary],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Typedef],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Namespace],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Enum],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Includes],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Or],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Unsigned],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Unrestricted],
 
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Attribute],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Const],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Readonly],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Static],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Required],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Optional],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Stringifier],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Getter],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Setter],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Deleter],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Constructor],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Inherit],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Attribute],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Const],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Readonly],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Static],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Required],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Optional],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Stringifier],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Getter],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Setter],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Deleter],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Constructor],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Inherit],
 
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Maplike],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Setlike],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Iterable],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.AsyncIterable],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Maplike],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Setlike],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Iterable],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.AsyncIterable],
+    ).filterNotNull().toSet()
+
+    val primitiveTypeTokenTypes: Set<IElementType> = setOf(
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Object],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Symbol],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Any],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Void],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Undefined],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Boolean],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Byte],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Octet],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Bigint],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Float],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Double],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Short],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Long],
     ).filterNotNull().toSet()
 
     val typeTokenTypes: Set<IElementType> = setOf(
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Promise],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Record],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Sequence],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.AsyncSequence],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Any],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Void],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Undefined],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Boolean],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Byte],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Octet],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Bigint],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Float],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Double],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Short],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Long],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Unsigned],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Unrestricted],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.ByteString],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.DOMString],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.USVString],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.ArrayBuffer],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.SharedArrayBuffer],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.DataView],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Int8Array],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Int16Array],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Int32Array],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Uint8Array],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Uint16Array],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Uint32Array],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Uint8ClampedArray],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.BigInt64Array],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.BigUint64Array],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Float16Array],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Float32Array],
-        WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Float64Array],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.FrozenArray],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.ObservableArray],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Promise],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Record],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Sequence],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.AsyncSequence],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.ByteString],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.DOMString],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.USVString],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.ArrayBuffer],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.SharedArrayBuffer],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.DataView],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Int8Array],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Int16Array],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Int32Array],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Uint8Array],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Uint16Array],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Uint32Array],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Uint8ClampedArray],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.BigInt64Array],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.BigUint64Array],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Float16Array],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Float32Array],
+        WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Float64Array],
     ).filterNotNull().toSet()
 
     override fun getHighlightingLexer(): Lexer = WebIDLLexerProvider()
 
     override fun getTokenHighlights(tokenType: IElementType): Array<TextAttributesKey> {
         return when (tokenType) {
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Identifier] -> arrayOf(WebIDLSyntaxHighlightingColors.IDENTIFIER)
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Constant] -> arrayOf(WebIDLSyntaxHighlightingColors.CONSTANT)
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Quote],
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.String] -> arrayOf(WebIDLSyntaxHighlightingColors.STRING)
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Integer],
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Decimal] -> arrayOf(WebIDLSyntaxHighlightingColors.NUMBER)
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Identifier],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Constant] -> arrayOf(WebIDLSyntaxHighlightingColors.IDENTIFIER)
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Quote],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.String] -> arrayOf(WebIDLSyntaxHighlightingColors.STRING)
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Integer],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Decimal],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Infinity],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.NegativeInfinity],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.NaN] -> arrayOf(WebIDLSyntaxHighlightingColors.NUMBER)
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.True],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.False],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Null] -> arrayOf(WebIDLSyntaxHighlightingColors.LITERAL)
 
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.LineComment] -> arrayOf(WebIDLSyntaxHighlightingColors.LINE_COMMENT)
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.BlockComment] -> arrayOf(WebIDLSyntaxHighlightingColors.BLOCK_COMMENT)
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.LineComment] -> arrayOf(WebIDLSyntaxHighlightingColors.LINE_COMMENT)
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.BlockComment] -> arrayOf(WebIDLSyntaxHighlightingColors.BLOCK_COMMENT)
 
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.LBrace],
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.RBrace] -> arrayOf(WebIDLSyntaxHighlightingColors.BRACES)
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.LBrace],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.RBrace] -> arrayOf(WebIDLSyntaxHighlightingColors.BRACES)
 
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.LBracket],
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.RBracket] -> arrayOf(WebIDLSyntaxHighlightingColors.BRACKETS)
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.LBracket],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.RBracket] -> arrayOf(WebIDLSyntaxHighlightingColors.BRACKETS)
 
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.LGeneric],
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.RGeneric],
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Question],
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Variadic],
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Equal], -> arrayOf(WebIDLSyntaxHighlightingColors.OPERATORS)
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.LGeneric],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.RGeneric] -> arrayOf(WebIDLSyntaxHighlightingColors.GENERIC_BRACKETS)
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Question],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Variadic],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Equal],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Star],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Minus],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Dot] -> arrayOf(WebIDLSyntaxHighlightingColors.OPERATORS)
 
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.LParen],
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.RParen] -> arrayOf(WebIDLSyntaxHighlightingColors.PARENTHESES)
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.LParen],
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.RParen] -> arrayOf(WebIDLSyntaxHighlightingColors.PARENTHESES)
 
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Semicolon] -> arrayOf(WebIDLSyntaxHighlightingColors.SEMICOLON)
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Comma] -> arrayOf(WebIDLSyntaxHighlightingColors.COMMA)
-            WebIDLElementTypes.tokenTypeMap[WebIDLLexer.Tokens.Colon] -> arrayOf(WebIDLSyntaxHighlightingColors.COLON)
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Semicolon] -> arrayOf(WebIDLSyntaxHighlightingColors.SEMICOLON)
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Comma] -> arrayOf(WebIDLSyntaxHighlightingColors.COMMA)
+            WebIDLElementTypes.tokenTypeMap[WebIDLTokens.Colon] -> arrayOf(WebIDLSyntaxHighlightingColors.COLON)
 
             in keywordTokenTypes -> arrayOf(WebIDLSyntaxHighlightingColors.KEYWORD)
+            in primitiveTypeTokenTypes -> arrayOf(WebIDLSyntaxHighlightingColors.PRIMITIVE_TYPE)
             in typeTokenTypes -> arrayOf(WebIDLSyntaxHighlightingColors.TYPE)
+            com.intellij.psi.TokenType.BAD_CHARACTER -> arrayOf(WebIDLSyntaxHighlightingColors.BAD_CHARACTER)
 
             else -> emptyArray()
         }

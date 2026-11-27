@@ -20,6 +20,11 @@ class WebIDLColorSettingsPage : ColorSettingsPage {
         mapOf(
             "keyword" to WebIDLSyntaxHighlightingColors.KEYWORD,
             "type" to WebIDLSyntaxHighlightingColors.TYPE,
+            "field" to WebIDLSyntaxHighlightingColors.FIELD,
+            "operation" to WebIDLSyntaxHighlightingColors.OPERATION,
+            "parameter" to WebIDLSyntaxHighlightingColors.PARAMETER,
+            "extended_attribute" to WebIDLSyntaxHighlightingColors.EXTENDED_ATTRIBUTE,
+            "global" to WebIDLSyntaxHighlightingColors.GLOBAL,
             "string" to WebIDLSyntaxHighlightingColors.STRING,
             "number" to WebIDLSyntaxHighlightingColors.NUMBER,
             "line_comment" to WebIDLSyntaxHighlightingColors.LINE_COMMENT,
@@ -37,6 +42,7 @@ class WebIDLColorSettingsPage : ColorSettingsPage {
     override fun getAttributeDescriptors(): Array<AttributesDescriptor> = arrayOf(
         AttributesDescriptor("Braces and Operators//Braces", WebIDLSyntaxHighlightingColors.BRACES),
         AttributesDescriptor("Braces and Operators//Brackets", WebIDLSyntaxHighlightingColors.BRACKETS),
+        AttributesDescriptor("Braces and Operators//Generic brackets", WebIDLSyntaxHighlightingColors.GENERIC_BRACKETS),
         AttributesDescriptor("Braces and Operators//Colon", WebIDLSyntaxHighlightingColors.COLON),
         AttributesDescriptor("Braces and Operators//Comma", WebIDLSyntaxHighlightingColors.COMMA),
         AttributesDescriptor("Braces and Operators//Parentheses", WebIDLSyntaxHighlightingColors.PARENTHESES),
@@ -45,124 +51,67 @@ class WebIDLColorSettingsPage : ColorSettingsPage {
         AttributesDescriptor("Comments//Block comment", WebIDLSyntaxHighlightingColors.BLOCK_COMMENT),
         AttributesDescriptor("Comments//Line comment", WebIDLSyntaxHighlightingColors.LINE_COMMENT),
         AttributesDescriptor("Identifiers//Constant", WebIDLSyntaxHighlightingColors.CONSTANT),
+        AttributesDescriptor("Identifiers//Attribute or dictionary member", WebIDLSyntaxHighlightingColors.FIELD),
+        AttributesDescriptor("Identifiers//Operation", WebIDLSyntaxHighlightingColors.OPERATION),
+        AttributesDescriptor("Identifiers//Argument", WebIDLSyntaxHighlightingColors.PARAMETER),
+        AttributesDescriptor("Identifiers//Extended attribute", WebIDLSyntaxHighlightingColors.EXTENDED_ATTRIBUTE),
+        AttributesDescriptor("Identifiers//Global name", WebIDLSyntaxHighlightingColors.GLOBAL),
         AttributesDescriptor("Identifiers//Default", WebIDLSyntaxHighlightingColors.IDENTIFIER),
         AttributesDescriptor("Keyword", WebIDLSyntaxHighlightingColors.KEYWORD),
         AttributesDescriptor("Number", WebIDLSyntaxHighlightingColors.NUMBER),
         AttributesDescriptor("String", WebIDLSyntaxHighlightingColors.STRING),
-        AttributesDescriptor("Type", WebIDLSyntaxHighlightingColors.TYPE),
+        AttributesDescriptor("Types//Named or generic type", WebIDLSyntaxHighlightingColors.TYPE),
+        AttributesDescriptor("Types//Primitive type", WebIDLSyntaxHighlightingColors.PRIMITIVE_TYPE),
+        AttributesDescriptor("Boolean or null literal", WebIDLSyntaxHighlightingColors.LITERAL),
+        AttributesDescriptor("Bad character", WebIDLSyntaxHighlightingColors.BAD_CHARACTER),
     )
 
     override fun getColorDescriptors(): Array<ColorDescriptor> = ColorDescriptor.EMPTY_ARRAY
 
     override fun getDemoText(): @NonNls String = """
-// Extended attributes
-[SecureContext, Exposed=Window]
-interface TestInterface {
-	const unsigned short CONSTANT = 1;
-	const double CONSTANT_DOUBLE = 1.0;
-	readonly attribute DOMString name;
-	[Reflect, ReflectDefault=2] attribute long value;
-	getter DOMString getThingy();
-	setter undefined setThingy(DOMString identifier);
-	deleter undefined deleteThingy(DOMString identifier);
-	getter DOMString ();
-	setter undefined (DOMString identifier);
-	deleter undefined (DOMString identifier);
+// Global names and extended attributes
+[<extended_attribute>Global</extended_attribute>=<global>Window</global>, <extended_attribute>Exposed</extended_attribute>=<global>Window</global>]
+interface <type>Window</type> {};
 
-	undefined doSomething();
-	boolean check([AllowShared] BufferSource buffer);
-	sequence<DOMString> doTheThing();
-
-	stringifier attribute DOMString stringy;
-	stringifier;
-
-	maplike<DOMString, long>;
-	setlike<DOMString>;
-
-	constructor(DOMString name);
-	static long staticMethod();
-	static attribute boolean enabled;
+[<extended_attribute>Exposed</extended_attribute>=<global>Window</global>]
+interface <type>URL</type> {
+    constructor(optional (sequence<sequence<USVString>> or record<USVString, USVString> or USVString) <parameter>init</parameter> = "");
+    const unsigned short <constant>defaultPort</constant> = 443;
+    [<extended_attribute>CEReactions</extended_attribute>, <extended_attribute>Reflect</extended_attribute>]
+    attribute USVString <field>href</field>;
+    readonly attribute <type>URL</type>? <field>parent</field>;
+    undefined <operation>update</operation>(optional <type>Options</type> <parameter>options</parameter> = {});
+    Promise<USVString> <operation>read</operation>();
+    stringifier;
 };
 
-/*
-    Block comment
-*/
-
-// Partial interface
-partial interface TestInterface {
-	undefined extended();
+/* Dictionary members and literal values */
+dictionary <type>Options</type> {
+    boolean <field>enabled</field> = true;
+    boolean <field>cached</field> = false;
+    <type>URL</type>? <field>base</field> = null;
+    unrestricted double <field>maximum</field> = Infinity;
+    unrestricted double <field>minimum</field> = -Infinity;
+    unrestricted double <field>unknown</field> = NaN;
+    sequence<DOMString> <field>headers</field> = [];
+    long <field>offset</field> = -1;
+    double <field>ratio</field> = 0.5;
 };
 
-// Callback interface
-callback interface CallbackInterface {
-	undefined callbackMethod();
+interface <type>ChildURL</type> : <type>URL</type> {};
+partial interface <type>URL</type> {
+    undefined <operation>append</operation>(DOMString... <parameter>values</parameter>);
 };
+interface mixin <type>Named</type> { readonly attribute DOMString <field>name</field>; };
+<type>URL</type> includes <type>Named</type>;
 
-// Dictionary
-dictionary TestDictionary {
-	required DOMString id;
-	long count = 0;
-	boolean? optionalFlag;
-};
+typedef (DOMString or <type>URL</type>) <type>URLInput</type>;
+enum <type>Mode</type> { "read", "write" };
+callback <type>Handler</type> = undefined (<type>URL</type> <parameter>value</parameter>);
 
-// Partial dictionary
-partial dictionary TestDictionary {
-	double extraValue;
-};
-
-// Namespace
-namespace Utils {
-	undefined log(DOMString message);
-	readonly attribute boolean enabled;
-};
-
-// Includes
-TestInterface includes MixinInterface;
-
-// Mixin
-interface mixin MixinInterface {
-	undefined mix();
-};
-
-// Typedefs
-typedef unsigned long long DOMHighResTimeStamp;
-
-// Enums
-[EmptyValueDefault="up"]
-enum Direction {
-	"up",
-	"down",
-	"left",
-	"right"
-};
-
-// Callback
-callback ComparisonCallback = boolean (DOMString a, DOMString b);
-
-// Union types
-interface UnionExample {
-	attribute (DOMString or long)? unionAttr;
-	undefined acceptUnion((ArrayBuffer or DOMString) input);
-};
-
-// Nullable and optional types
-interface Optionals {
-	attribute DOMString? maybeString;
-	undefined acceptOptional(optional long count);
-};
-
-// Variadic arguments
-interface VariadicExample {
-	undefined acceptMany(DOMString... args);
-};
-
-interface AsyncSequenceExample {
-	attribute async_sequence<DOMString> foo;
-};
-
-// Inheritance
-interface ChildInterface : TestInterface {
-	undefined childMethod();
-};
+interface <type>Headers</type> { readonly maplike<ByteString, ByteString>; };
+interface <type>Features</type> { readonly setlike<DOMString>; };
+interface <type>Entries</type> { iterable<DOMString>; };
+interface <type>Events</type> { async_iterable<DOMString>; };
     """.trimIndent()
 }

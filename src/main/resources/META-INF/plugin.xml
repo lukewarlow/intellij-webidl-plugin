@@ -20,32 +20,66 @@
 
         <lang.parserDefinition language="WebIDL"
                                implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLParserDefinition"/>
+        <annotator language="WebIDL" implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLHighlightingAnnotator"/>
 
         <lang.foldingBuilder language="WebIDL"
                              implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLFoldingBuilder"/>
+
+        <fileBasedIndex implementation="dev.lukewarlow.intellijwebidlplugin.WebIDLSymbolIndex"/>
+        <fileBasedIndex implementation="dev.lukewarlow.intellijwebidlplugin.WebIDLDeclarationIndex"/>
 
         <lang.findUsagesProvider
                 language="WebIDL"
                 implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLFindUsagesProvider"/>
 
+        <lang.psiStructureViewFactory language="WebIDL" implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLStructureViewFactory"/>
+        <gotoClassContributor implementation="dev.lukewarlow.intellijwebidlplugin.WebIDLGoToClassContributor"/>
+        <gotoSymbolContributor implementation="dev.lukewarlow.intellijwebidlplugin.WebIDLGoToSymbolContributor"/>
+        <methodNavigationOffsetProvider implementation="dev.lukewarlow.intellijwebidlplugin.WebIDLMemberNavigationOffsetProvider"/>
+        <targetElementEvaluator language="WebIDL" implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLTargetElementEvaluator"/>
+
         <lang.commenter language="WebIDL" implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLCommenter"/>
 
-<!--        <lang.formatter language="WebIDL" implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLFormattingModelBuilder"/>-->
+        <lang.formatter language="WebIDL" implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLFormattingModelBuilder"/>
+        <langCodeStyleSettingsProvider implementation="dev.lukewarlow.intellijwebidlplugin.WebIDLCodeStyleSettingsProvider"/>
 
         <lang.quoteHandler language="WebIDL"
                             implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLQuoteHandler"/>
 
         <lang.braceMatcher language="WebIDL"
                             implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLPairedBraceMatcher"/>
+        <typedHandler implementation="dev.lukewarlow.intellijwebidlplugin.WebIDLTypedHandler"/>
+        <backspaceHandlerDelegate implementation="dev.lukewarlow.intellijwebidlplugin.WebIDLBackspaceHandler"/>
 
         <completion.contributor language="WebIDL"
                                 implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLCompletionContributor"/>
 
         <colorSettingsPage implementation="dev.lukewarlow.intellijwebidlplugin.WebIDLColorSettingsPage"/>
 
-<!--        <annotator language="WebIDL" implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLAnnotator" />-->
+        <localInspection language="WebIDL" shortName="WebIDLExtendedAttribute"
+                         displayName="Invalid extended attribute form" groupName="WebIDL"
+                         enabledByDefault="true" level="ERROR"
+                         implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLExtendedAttributeInspection"/>
+        <localInspection language="WebIDL" shortName="WebIDLReference"
+                         displayName="Unresolved or invalid WebIDL reference" groupName="WebIDL"
+                         enabledByDefault="true" level="ERROR"
+                         implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLReferenceInspection"/>
+        <localInspection language="WebIDL" shortName="WebIDLDuplicateDeclaration"
+                         displayName="Duplicate WebIDL declaration" groupName="WebIDL"
+                         enabledByDefault="true" level="ERROR"
+                         implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLDuplicateDeclarationInspection"/>
+        <localInspection language="WebIDL" shortName="WebIDLCyclicDefinition"
+                         displayName="Cyclic WebIDL inheritance or typedef" groupName="WebIDL"
+                         enabledByDefault="true" level="ERROR"
+                         implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLCyclicDefinitionInspection"/>
 
         <codeInsight.lineMarkerProvider language="WebIDL" implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLLineMarkerProvider"/>
+        <codeInsight.lineMarkerProvider language="WebIDL" implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLExposureGlobalsLineMarkerProvider"/>
+        <codeInsight.lineMarkerProvider language="WebIDL" implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLExposedDeclarationsLineMarkerProvider"/>
+        <codeInsight.lineMarkerProvider language="WebIDL" implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLPartialDefinitionsLineMarkerProvider"/>
+        <codeInsight.lineMarkerProvider language="WebIDL" implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLPrimaryDefinitionLineMarkerProvider"/>
+        <codeInsight.lineMarkerProvider language="WebIDL" implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLIncludedMixinsLineMarkerProvider"/>
+        <codeInsight.lineMarkerProvider language="WebIDL" implementationClass="dev.lukewarlow.intellijwebidlplugin.WebIDLMixinConsumersLineMarkerProvider"/>
 
         <platform.backend.documentation.targetProvider implementation="dev.lukewarlow.intellijwebidlplugin.WebIDLDocumentationTargetProvider"/>
     </extensions>
